@@ -1,0 +1,28 @@
+{
+  "name": "oc-punto-de-venta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Caja, inventario y ventas en tiempo real con SQL Server.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preparar": "node scripts/preparar.js",
+    "catalogo": "node scripts/catalogo.js",
+    "start": "node servidor.js",
+    "test": "node --test pruebas/negocio.test.js",
+    "test:sql": "node --test pruebas/integracion.test.js",
+    "test:ui": "node --test pruebas/interfaz.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "express": "5.3.0",
+    "msnodesqlv8": "6.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

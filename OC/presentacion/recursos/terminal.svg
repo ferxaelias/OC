@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 266" fill="none">
+  <defs>
+    <pattern id="p" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#536f5d"/></pattern>
+    <pattern id="r" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v6" stroke="#667b65" stroke-width="2"/></pattern>
+  </defs>
+  <g stroke="#87a18a" stroke-width="1" opacity=".48">
+    <path d="m20 184 221 71M46 158l287 93M115 134l336 99M487 128l-304 96M532 147l-305 99M562 171l-270 85" stroke-dasharray="2 5"/>
+    <path d="M18 194v12m-6-6h12m496-152v12m-6-6h12M75 76v10m-5-5h10"/>
+    <path d="M65 213h42l26-19m359-97h34l16-16" stroke-dasharray="3 4"/>
+  </g>
+  <path d="m111 191 118-51 206 53-135 55z" fill="#11271d" opacity=".7"/>
+  <g stroke="#21392c" stroke-width="2.5" stroke-linejoin="round">
+    <path d="m124 163 119-46 186 49-116 58z" fill="#e6e5c7"/>
+    <path d="m124 163 189 61v20l-189-61z" fill="#b8c6a8"/>
+    <path d="m313 224 116-58v20l-116 58z" fill="#849d82"/>
+    <path d="m137 171 161 50v12l-161-50z" fill="url(#p)" stroke-width="1"/>
+    <path d="m187 192 47 15v5l-47-15z" fill="#254135"/>
+    <path d="m149 159 75-32 159 41-71 37z" fill="#859c81"/>
+    <path d="m185 122 56-21 52 15-53 22z" fill="#a4b39a"/>
+    <path d="m232 105 22 6-7 20-24-7z" fill="#526b56"/>
+    <path d="m177 37 14-6 114 34-14 8z" fill="#f4eed7"/>
+    <path d="m291 73 14-8-8 69-14 8z" fill="#97ab90"/>
+    <path d="m177 37 114 36-8 69-115-37z" fill="#d7dfc5"/>
+    <path d="m184 47 96 30-6 50-96-30z" fill="#2d4b39"/>
+    <path d="m189 51 84 26" stroke="#6c876e" stroke-width="1"/>
+    <path d="m182 106 18 6m63 15 9 3" stroke-width="2"/>
+    <g transform="matrix(1 .31 -.11 1 196 61)" stroke="#fbb377" stroke-width="3.2">
+      <rect x="0" y="1" width="11" height="15" rx="5"/>
+      <path d="M27 5a5.5 5.5 0 0 0-10 2v4a5.5 5.5 0 0 0 10 2"/>
+      <path d="M0 25h40m4 0h10m-54 5h23" stroke="#9caf94" stroke-width="1.5"/>
+    </g>
+    <path d="m248 156 35-15 72 19-34 17z" fill="#334f3e"/>
+    <g stroke="#bbcaaf" stroke-width="2"><path d="m254 155 64 18m-55-22 64 18m-56-21 64 18m-52-21-25 12m40-8-25 12m40-8-25 12m40-8-25 12"/></g>
+    <path d="m355 144-18-5 13-6 19 5z" fill="#eb9b63"/>
+    <path d="m326 120 19-7 56 16-20 9z" fill="#d0d9ba"/>
+    <path d="m326 120 55 18v22l-55-17z" fill="#aabca0"/>
+    <path d="m381 138 20-9v23l-20 8z" fill="url(#r)"/>
+    <path d="m336 125 36 11" stroke-width="4"/>
+    <path d="M340 125c3-13 7-26 18-30 12-4 19-16 15-27l34 10c5 15-3 26-14 31-9 4-13 14-17 28z" fill="#fff0d8"/>
+    <path d="m374 69 5 4 5-2 5 5 5-2 5 5 6-1" stroke-width="1.1"/>
+    <g stroke="#809079" stroke-width="1.6"><path d="m375 85 21 6m-23-2 16 5m-20-1 20 6m-27 0 20 6m-26-2 9 3m-15 0 20 6m-23-1 18 6"/></g>
+    <g fill="#efaa70"><ellipse cx="100" cy="166" rx="17" ry="6"/><path d="M83 162v4c0 8 34 8 34 0v-4z"/><ellipse cx="100" cy="161" rx="17" ry="6" fill="#f6bd85"/><ellipse cx="110" cy="154" rx="15" ry="5"/><path d="M95 151v3c0 7 30 7 30 0v-3z"/><ellipse cx="110" cy="150" rx="15" ry="5" fill="#f6bd85"/></g>
+  </g>
+  <g fill="#a9b9a3" font-family="monospace" font-size="8" letter-spacing="1.4"><text x="22" y="228">FIG. 01</text><text x="474" y="75">OC / POS</text></g>
+</svg>

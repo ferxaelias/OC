@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20392e">
+  <title>OC · Punto de venta</title>
+  <script>try{document.documentElement.dataset.tema=localStorage.getItem('oc:tema')||'dia'}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="/recursos/marca.svg">
+  <link rel="preload" href="/fuentes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <main class="acceso" id="acceso">
+    <section class="portada" aria-label="OC, punto de venta">
+      <div class="identidad portada-marca">
+        <img src="/recursos/marca.svg" alt="OC" width="52" height="44">
+        <span>Punto de venta<small>SISTEMA COMERCIAL</small></span>
+      </div>
+      <div class="portada-centro">
+        <p class="sobrelinea"><i></i> CUADERNO DE OPERACIONES &nbsp;/&nbsp; 01</p>
+        <h1>El ritmo de<br><em>tu tienda.</em></h1>
+        <p class="portada-texto">Caja, inventario y ventas.<br>Todo conectado en un solo lugar.</p>
+        <img class="ilustracion" src="/recursos/terminal.svg" alt="Ilustración de una caja registradora con su ticket">
+      </div>
+      <div class="portada-pie micro"><span>FIG. 01 &nbsp; ESTACIÓN DE COBRO</span><span>OC—001</span></div>
+    </section>
+    <section class="acceso-derecha">
+      <div class="esquina micro"><span class="punto"></span> TERMINAL 01</div>
+      <div class="bloque-acceso">
+        <p class="sobrelinea"><i></i> ACCESO DE PERSONAL</p>
+        <h2>Abrir terminal<span>.</span></h2>
+        <p class="descripcion">Elige tu perfil e ingresa tu contraseña para comenzar.</p>
+        <form id="form-acceso">
+          <fieldset class="sin-borde"><legend>Perfil de acceso</legend>
+            <div class="perfiles">
+              <label class="perfil-opcion"><input type="radio" name="perfil" value="empleado" checked>
+                <svg class="icono"><use href="/recursos/iconos.svg#persona"/></svg><span>Empleado</span><i></i></label>
+              <label class="perfil-opcion"><input type="radio" name="perfil" value="admin">
+                <svg class="icono"><use href="/recursos/iconos.svg#admin"/></svg><span>Administrador</span><i></i></label>
+            </div>
+          </fieldset>
+          <input class="solo-lector" id="usuario" name="username" aria-label="Usuario" autocomplete="username" readonly value="empleado" tabindex="-1">
+          <label for="clave" class="rotulo">Contraseña</label>
+          <div class="campo-clave">
+            <svg class="icono"><use href="/recursos/iconos.svg#clave"/></svg>
+            <input id="clave" type="password" name="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required maxlength="256">
+            <button type="button" id="ver-clave" class="solo-icono" aria-label="Mostrar contraseña" aria-pressed="false"><svg class="icono"><use href="/recursos/iconos.svg#ojo"/></svg></button>
+          </div>
+          <p class="error-form" id="error-acceso" role="alert" hidden></p>
+          <button class="primario boton-acceso" id="entrar">Entrar a OC <svg class="icono"><use href="/recursos/iconos.svg#flecha"/></svg></button>
+        </form>
+        <details class="ayuda"><summary>¿Dónde encuentro mi contraseña?</summary><p>Tu administrador te entrega la clave de tu perfil. Si tú instalaste OC, la ventana de inicio indica la ubicación del archivo privado de accesos iniciales.</p></details>
+      </div>
+      <div class="acceso-pie micro"><span>OC &nbsp;/&nbsp; PUNTO DE VENTA</span><span>VERSIÓN 1.0</span></div>
+    </section>
+  </main>
+
+  <div class="aplicacion" id="aplicacion" hidden>
+    <aside class="riel">
+      <div class="identidad"><img src="/recursos/marca.svg" alt="OC" width="45" height="38"><span>Punto de venta<small>TERMINAL COMERCIAL</small></span></div>
+      <p class="riel-rotulo micro">ESPACIO DE TRABAJO</p>
+      <nav class="navegacion" aria-label="Secciones">
+        <button data-vista="caja" aria-current="page"><svg class="icono"><use href="/recursos/iconos.svg#caja"/></svg> Caja <small>01</small></button>
+        <button data-vista="inventario"><svg class="icono"><use href="/recursos/iconos.svg#inventario"/></svg> Inventario <small>02</small></button>
+        <button data-vista="ventas"><svg class="icono"><use href="/recursos/iconos.svg#ventas"/></svg> Ventas <small>03</small></button>
+        <button data-vista="estadisticas" id="menu-estadisticas" hidden><svg class="icono"><use href="/recursos/iconos.svg#estadisticas"/></svg> Estadísticas <small>04</small></button>
+        <button data-vista="configuracion" id="menu-configuracion"><svg class="icono"><use href="/recursos/iconos.svg#filtro"/></svg> Configuración <small>05</small></button>
+      </nav>
+      <div class="riel-pie"><div class="perfil-actual"><span class="avatar" id="avatar"></span><span><b id="nombre-perfil"></b><small>Sesión activa</small></span></div>
+        <button class="solo-icono" id="salir" title="Cerrar sesión" aria-label="Cerrar sesión"><svg class="icono"><use href="/recursos/iconos.svg#salir"/></svg></button></div>
+    </aside>
+    <div class="espacio">
+      <header class="barra">
+        <span class="ruta"><svg class="icono"><use href="/recursos/iconos.svg#tienda"/></svg> Terminal <b>/</b> <strong id="ruta">Caja</strong></span>
+        <div class="barra-datos"><span class="micro moneda-actual" id="moneda-actual" title="Moneda de visualización"></span><time class="micro" id="fecha-hoy"></time><button id="tema" class="solo-icono" type="button" title="Cambiar a modo nocturno" aria-label="Cambiar a modo nocturno"><svg class="icono"><use href="/recursos/iconos.svg#luna"/></svg></button><button id="sincronia" class="estado-vivo" title="Actualizar datos ahora"><i></i><span>Conectando</span></button></div>
+      </header>
+      <main class="contenido">
+        <header class="encabezado">
+          <div><p class="sobrelinea"><i></i><span id="apartado">OPERACIÓN / 01</span></p><h1 id="titulo">Caja de venta<span>.</span></h1><p class="descripcion" id="bajada">Agrega productos al ticket para registrar una venta.</p></div>
+          <div class="sello" id="sello" aria-hidden="true"><div></div><span class="micro">OC &nbsp; T—01</span></div>
+          <button class="primario" id="nuevo-producto" hidden><svg class="icono"><use href="/recursos/iconos.svg#mas"/></svg> Nuevo producto</button>
+        </header>
+        <div id="panel-caja" class="distribucion-caja">
+          <p class="aviso-sistema nota-caja" id="aviso-sistema" role="status" hidden><svg class="icono" aria-hidden="true"><use href="/recursos/iconos.svg#encender"/></svg><span><b>Cobros en pausa.</b> Tu ticket se conserva. Para habilitar los cobros, el administrador debe entrar a Configuración y pulsar «Encender sistema».</span></p>
+          <section class="catalogo" aria-labelledby="titulo-catalogo">
+            <div class="titulo-seccion"><h2 id="titulo-catalogo">Catálogo</h2><span class="contador" id="numero-productos">0 artículos</span></div>
+            <label class="buscador"><svg class="icono"><use href="/recursos/iconos.svg#buscar"/></svg><input id="buscar-caja" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar producto en caja"><kbd>F2</kbd></label>
+            <div class="filtros" id="categorias" aria-label="Filtrar por categoría"></div>
+            <div class="rejilla" id="productos"></div>
+          </section>
+          <aside class="ticket" id="ticket" aria-label="Ticket actual">
+            <div class="ticket-cabeza"><div class="micro"><span class="punto"></span> TICKET EN CURSO</div><div class="titulo-seccion"><h2>Venta actual</h2><button id="vaciar" class="solo-icono" title="Vaciar ticket" aria-label="Vaciar ticket"><svg class="icono"><use href="/recursos/iconos.svg#borrar"/></svg></button></div></div>
+            <div class="lineas-ticket" id="lineas-ticket"></div>
+            <div class="ticket-pie"><p class="nota-caja" id="nota-caja" role="status" hidden></p><div class="resumen-ticket"><span>Unidades</span><b id="unidades">0</b></div>
+              <div class="total"><span>Total</span><strong id="total">$0.00</strong></div>
+              <button class="primario cobrar" id="cobrar" disabled><span>Cobrar venta</span><svg class="icono"><use href="/recursos/iconos.svg#flecha"/></svg></button>
+              <div class="pie-moneda micro">EL COBRO SE REGISTRA EN MXN · MONEDA EN CONFIGURACIÓN</div>
+            </div>
+          </aside>
+        </div>
+        <a href="#ticket" id="atajo-ticket" class="atajo-ticket" hidden>Ver ticket <span></span></a>
+        <section id="panel-inventario" hidden>
+          <div class="indicadores" id="indicadores"></div>
+          <div class="panel-tabla"><div class="herramientas"><label class="buscador"><svg class="icono"><use href="/recursos/iconos.svg#buscar"/></svg><input type="search" id="buscar-inventario" placeholder="Buscar producto o código" aria-label="Buscar en inventario"></label>
+            <label class="etiqueta-campo">Categoría<select id="inventario-categoria" class="entrada"></select></label>
+            <button class="secundario" id="stock-bajo" aria-pressed="false"><svg class="icono"><use href="/recursos/iconos.svg#filtro"/></svg> Stock bajo</button>
+            <span class="filtros" id="toggle-vista" hidden>
+              <button type="button" data-vista-inv="tarjetas" aria-pressed="true">Tarjetas</button>
+              <button type="button" data-vista-inv="tabla" aria-pressed="false">Tabla</button></span></div>
+            <div class="rejilla-perfiles" id="vista-tarjetas"></div>
+            <div class="tabla-scroll" id="vista-tabla" hidden><div id="tabla-inventario"></div></div></div>
+        </section>
+        <section id="panel-ventas" hidden>
+          <div class="panel-tabla"><div class="herramientas"><div><h2>Tickets registrados</h2><p class="nota" id="alcance-ventas"></p></div>
+            <label class="buscador"><svg class="icono"><use href="/recursos/iconos.svg#buscar"/></svg><input type="search" id="buscar-ventas" maxlength="60" placeholder="Buscar ticket o forma de pago" aria-label="Buscar en ventas"></label></div>
+            <div class="herramientas filtros-archivo" id="filtros-historial" hidden>
+              <label class="etiqueta-campo">Desde<input id="archivo-desde" class="entrada" type="date"></label>
+              <label class="etiqueta-campo">Hasta<input id="archivo-hasta" class="entrada" type="date"></label>
+              <button class="secundario" id="archivo-limpiar">Quitar filtros</button></div>
+            <div class="tabla-scroll" id="tabla-ventas"></div>
+            <div class="pie-archivo" id="paginacion-historial" hidden><button class="secundario" id="archivo-atras" disabled>Anterior</button>
+              <span class="nota" id="pagina-historial" role="status"></span><button class="secundario" id="archivo-mas" disabled>Siguiente</button></div></div>
+        </section>
+        <section id="panel-estadisticas" hidden>
+          <div class="panel-tabla controles-informe">
+            <div class="filtros" id="periodos" aria-label="Periodo del informe">
+              <button data-periodo="dia" aria-pressed="true">Diario</button><button data-periodo="semana" aria-pressed="false">Semanal</button>
+              <button data-periodo="mes" aria-pressed="false">Mensual</button><button data-periodo="anio" aria-pressed="false">Anual</button>
+            </div>
+            <label class="etiqueta-campo">Fecha de referencia<input class="entrada" id="fecha-informe" type="date"></label>
+            <div class="pasos-informe"><button class="secundario" id="informe-atras" disabled>Anterior</button><button class="secundario" id="informe-hoy">Periodo actual</button><button class="secundario" id="informe-mas" disabled>Siguiente</button></div>
+          </div>
+          <p class="nota nota-informe" id="rango-informe" role="status"></p>
+          <div id="resultado-informe"></div>
+        </section>
+        <section id="panel-configuracion" class="panel-tabla control-sistema" aria-labelledby="titulo-sistema" hidden>
+          <header class="herramientas"><div><p class="sobrelinea"><i></i> ADMINISTRACIÓN</p><h2 id="titulo-sistema">Configuración</h2><p class="nota">Opciones de esta terminal y de las cajas.</p></div></header>
+          <details class="acordeon" open>
+            <summary>Estado del sistema <span class="ficha" id="estado-sistema" role="status">Consultando…</span></summary>
+            <div class="acordeon-cuerpo">
+              <p class="descripcion" id="descripcion-sistema">Consultando el estado de las terminales.</p>
+              <div class="acciones-sistema">
+                <button type="button" class="primario" id="encender-sistema" disabled><svg class="icono" aria-hidden="true"><use href="/recursos/iconos.svg#encender"/></svg> Encender sistema</button>
+                <button type="button" class="secundario" id="pausar-sistema" hidden>Pausar cobros</button>
+              </div>
+              <p class="nota" id="cambio-sistema"></p>
+            </div>
+          </details>
+          <details class="acordeon">
+            <summary>Moneda de visualización</summary>
+            <div class="acordeon-cuerpo">
+              <p class="nota">Elige en qué moneda se muestran los importes de esta terminal. El cobro siempre se registra en MXN.</p>
+              <label class="etiqueta-campo">Moneda<select id="moneda" class="entrada" aria-label="Moneda de visualización"></select></label>
+            </div>
+          </details>
+          <details class="acordeon">
+            <summary>Apariencia</summary>
+            <div class="acordeon-cuerpo">
+              <p class="nota">Elige el tema de esta terminal. La elección se guarda en este equipo.</p>
+              <div class="filtros" id="tema-opciones">
+                <button type="button" data-tema-op="dia" aria-pressed="true">Modo día</button>
+                <button type="button" data-tema-op="noche" aria-pressed="false">Modo nocturno</button>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialogo" aria-labelledby="titulo-dialogo"></dialog>
+  <div id="avisos" role="status" aria-live="polite"></div>
+  <noscript>Activa JavaScript y abre OC desde su servidor local para usar la caja.</noscript>
+</body>
+</html>
